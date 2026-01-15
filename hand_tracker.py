@@ -38,6 +38,13 @@ class HandTracker:
         self.finger_tips = [4, 8, 12, 16, 20]  # Thumb, Index, Middle, Ring, Pinky
         self.finger_pips = [2, 6, 10, 14, 18]  # Finger PIP joints
         
+        # Thumb landmark indices for special detection
+        self.WRIST = 0           # Wrist landmark
+        self.THUMB_CMC = 1       # Thumb CMC joint
+        self.THUMB_MCP = 2       # Thumb MCP joint
+        self.THUMB_IP = 3        # Thumb IP joint
+        self.THUMB_TIP = 4       # Thumb tip
+        
     def process_frame(self, frame: np.ndarray) -> Tuple[np.ndarray, List[Dict]]:
         """
         Process a video frame to detect hands and landmarks
@@ -120,13 +127,14 @@ class HandTracker:
         landmarks = hand_landmarks.landmark
         finger_states = []
         
-        # Thumb (special case - check horizontal distance)
-        thumb_tip = landmarks[self.finger_tips[0]]
-        thumb_ip = landmarks[3]  # IP joint of thumb
-        thumb_mcp = landmarks[2]  # MCP joint of thumb
+        # Thumb (special case - check horizontal distance from wrist)
+        # Thumb is considered open when the tip is farther from wrist than IP joint
+        thumb_tip = landmarks[self.THUMB_TIP]
+        thumb_ip = landmarks[self.THUMB_IP]
+        wrist = landmarks[self.WRIST]
         
-        # Thumb is open if tip is farther from wrist than IP joint
-        thumb_open = abs(thumb_tip.x - landmarks[0].x) > abs(thumb_ip.x - landmarks[0].x)
+        # Calculate horizontal distance from wrist
+        thumb_open = abs(thumb_tip.x - wrist.x) > abs(thumb_ip.x - wrist.x)
         finger_states.append(1 if thumb_open else 0)
         
         # Other fingers (check vertical distance)

@@ -57,14 +57,14 @@ class ServoController:
                 
                 # Create PWM object
                 pwm = GPIO.PWM(pin, self.frequency)
-                pwm.start(0)
+                
+                # Start with center position duty cycle to avoid jitter
+                center_duty = self._angle_to_duty_cycle(default_angle)
+                pwm.start(center_duty)
                 
                 self.servos[servo_name] = servo_info
                 self.pwm_objects[servo_name] = pwm
                 self.current_angles[servo_name] = default_angle
-                
-                # Set to default position
-                self.set_angle(servo_name, default_angle)
                 
                 print(f"Initialized servo '{servo_name}' on GPIO pin {pin}")
     

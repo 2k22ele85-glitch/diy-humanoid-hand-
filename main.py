@@ -49,7 +49,7 @@ class HandGestureControlSystem:
         self.current_gesture = None
         self.gesture_actions = self.config.get('gesture_actions', {})
         self.last_action_time = 0
-        self.action_cooldown = 0.5  # seconds
+        self.action_cooldown = self.config.get('action_control', {}).get('cooldown', 0.5)  # seconds
         
         # Display settings
         self.display_config = self.config.get('display', {})

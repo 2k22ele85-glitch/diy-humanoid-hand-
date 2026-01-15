@@ -72,7 +72,7 @@ gestures:
   rock: [0, 1, 0, 0, 1]
   ok_sign: [1, 1, 0, 0, 0]
 
-# Gesture to action mapping
+# Gesture and display settings
 gesture_actions:
   fist: "close_all_fingers"
   open_palm: "open_all_fingers"
@@ -81,6 +81,10 @@ gesture_actions:
   pointing: "mirror_gesture"
   rock: "mirror_gesture"
   ok_sign: "mirror_gesture"
+
+# Action control settings
+action_control:
+  cooldown: 0.5  # seconds between gesture actions to prevent rapid repeated actions
 
 # Tracking and display settings
 display:
