@@ -1,0 +1,91 @@
+# Configuration file for Hand Gesture Control System
+
+# Camera settings
+camera:
+  device_id: 0
+  width: 640
+  height: 480
+  fps: 30
+
+# MediaPipe hand tracking settings
+mediapipe:
+  max_num_hands: 2
+  min_detection_confidence: 0.7
+  min_tracking_confidence: 0.5
+  model_complexity: 1  # 0 (lite), 1 (full), or 2 (heavy)
+
+# Servo motor GPIO pin mappings (BCM numbering)
+servos:
+  thumb:
+    pin: 17
+    min_angle: 0
+    max_angle: 180
+    default_angle: 90
+  index_finger:
+    pin: 27
+    min_angle: 0
+    max_angle: 180
+    default_angle: 90
+  middle_finger:
+    pin: 22
+    min_angle: 0
+    max_angle: 180
+    default_angle: 90
+  ring_finger:
+    pin: 23
+    min_angle: 0
+    max_angle: 180
+    default_angle: 90
+  pinky:
+    pin: 24
+    min_angle: 0
+    max_angle: 180
+    default_angle: 90
+  wrist_rotation:
+    pin: 25
+    min_angle: 0
+    max_angle: 180
+    default_angle: 90
+
+# PWM settings
+pwm:
+  frequency: 50  # Hz (standard for servo motors)
+  min_pulse_width: 500  # microseconds
+  max_pulse_width: 2500  # microseconds
+
+# AI API settings (set API keys in .env file)
+ai_api:
+  provider: "gemini"  # Options: "gemini", "openai", or "none"
+  model: "gemini-pro"  # or "gpt-3.5-turbo" for OpenAI
+  use_for_gesture_interpretation: true
+  fallback_to_local: true
+
+# Custom gesture recognition
+gestures:
+  # Define custom gestures with finger states (0=closed, 1=open)
+  # Format: [thumb, index, middle, ring, pinky]
+  fist: [0, 0, 0, 0, 0]
+  open_palm: [1, 1, 1, 1, 1]
+  peace: [0, 1, 1, 0, 0]
+  thumbs_up: [1, 0, 0, 0, 0]
+  pointing: [0, 1, 0, 0, 0]
+  rock: [0, 1, 0, 0, 1]
+  ok_sign: [1, 1, 0, 0, 0]
+
+# Gesture to action mapping
+gesture_actions:
+  fist: "close_all_fingers"
+  open_palm: "open_all_fingers"
+  peace: "mirror_gesture"
+  thumbs_up: "mirror_gesture"
+  pointing: "mirror_gesture"
+  rock: "mirror_gesture"
+  ok_sign: "mirror_gesture"
+
+# Tracking and display settings
+display:
+  show_landmarks: true
+  show_connections: true
+  show_gesture_name: true
+  show_fps: true
+  mirror_mode: true  # Mirror the camera feed for natural interaction

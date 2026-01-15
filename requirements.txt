@@ -1,0 +1,16 @@
+# Core dependencies for hand gesture control system
+opencv-python>=4.8.0
+mediapipe>=0.10.0
+numpy>=1.24.0
+
+# Raspberry Pi GPIO control
+RPi.GPIO>=0.7.1
+pigpio>=1.78
+
+# AI API integrations
+google-generativeai>=0.3.0
+openai>=1.0.0
+
+# Configuration and utilities
+python-dotenv>=1.0.0
+pyyaml>=6.0
